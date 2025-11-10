@@ -34,14 +34,17 @@ CREATE TABLE IF NOT EXISTS Clientes(
     direccion VARCHAR(50),
     PRIMARY KEY (idCliente)
 );
+
 CREATE TABLE IF NOT EXISTS Pedidos(
     idPedido INT AUTO_INCREMENT,
     idTipo INT,
     idTipoPago INT,
+    idCliente INT,
     precio INT(12),
     PRIMARY KEY (idPedido),
     Foreign Key (idTipo) REFERENCES TipoPedidos(idTipo),
-    Foreign Key (idTipoPago) REFERENCES TipoPagos(idTipoPago)
+    Foreign Key (idTipoPago) REFERENCES TipoPagos(idTipoPago),
+    Foreign Key (idCliente) REFERENCES Clientes(idCliente)
 );
 
 CREATE TABLE IF NOT EXISTS Productos(
@@ -62,8 +65,9 @@ CREATE TABLE IF NOT EXISTS Combos(
 CREATE TABLE IF NOT EXISTS Productos_Combos(
     idProducto INT ,
     idCombo INT,
-    PRIMARY KEY (idProducto,idCombo)
-
+    PRIMARY KEY (idProducto,idCombo),
+    FOREIGN KEY (idProducto) REFERENCES Productos(idProducto),
+    FOREIGN KEY (idCombo) REFERENCES Combos(idCombo)
 );
 CREATE TABLE IF NOT EXISTS Adiciones(
     idAdicion INT AUTO_INCREMENT,
@@ -74,26 +78,30 @@ CREATE TABLE IF NOT EXISTS Adiciones(
 CREATE TABLE IF NOT EXISTS Pedidos_Adiciones(
     idPedido INT ,
     idAdicion INT,
-    PRIMARY KEY (idPedido,idAdicion)
-
+    PRIMARY KEY (idPedido,idAdicion),
+    FOREIGN KEY (idPedido) REFERENCES Pedidos(idPedido),
+    FOREIGN KEY (idAdicion) REFERENCES Adiciones(idAdicion)
 );
 CREATE TABLE IF NOT EXISTS Pedidos_Combos(
     idPedido INT ,
     idCombo INT,
-    PRIMARY KEY (idPedido,idCombo)
-
+    PRIMARY KEY (idPedido,idCombo),
+    FOREIGN KEY (idPedido) REFERENCES Pedidos(idPedido),
+    FOREIGN KEY (idCombo) REFERENCES Combos(idCombo)
 );
 CREATE TABLE IF NOT EXISTS Ingredientes_Adiciones(
     idIngrediente INT ,
     idAdicion INT,
-    PRIMARY KEY (idIngrediente,idAdicion)
-
+    PRIMARY KEY (idIngrediente,idAdicion),
+    FOREIGN KEY (idIngrediente) REFERENCES Ingredientes(idIngredientes),
+    FOREIGN KEY (idAdicion) REFERENCES Adiciones(idAdicion)
 );
 CREATE TABLE IF NOT EXISTS Pedidos_Productos(
     idPedido INT ,
     idProducto INT,
-    PRIMARY KEY (idPedido,idProducto)
-
+    PRIMARY KEY (idPedido,idProducto),
+    FOREIGN KEY (idPedido) REFERENCES Pedidos(idPedido),
+    FOREIGN KEY (idProducto) REFERENCES Productos(idProducto)
 );
 CREATE TABLE IF NOT EXISTS Menu(
     idMenu INT AUTO_INCREMENT,
